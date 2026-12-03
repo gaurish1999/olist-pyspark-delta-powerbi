@@ -1,0 +1,29 @@
+# Conda environment for the Olist PySpark + Delta Lake + Power BI project.
+# Create it with:  conda env create -f environment.yml
+# Note: Apache Spark 4.x also needs a Java JDK (17 or later) installed on the machine.
+
+# Name of the environment (matches the one used while building the project)
+name: pyspark-env
+
+# Conda channel to pull packages from
+channels:
+  - defaults
+
+dependencies:
+  # Python version used in this project
+  - python=3.11
+  # pip itself, so the pip packages below can be installed inside this environment
+  - pip
+  - pip:
+      # Spark's Python API, pinned to the version used here
+      - pyspark==4.2.0
+      # Delta Lake bindings, pinned to the version built for Spark 4.2
+      - delta-spark==4.4.0
+      # DataFrames used in the forecasting notebook
+      - pandas
+      # Holt-Winters forecasting model
+      - statsmodels
+      # Notebook interface used to run the pipeline
+      - jupyter
+      # Kaggle CLI for downloading the Olist dataset
+      - kaggle
